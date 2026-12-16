@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Peninsula Property Rights | A Voice for Old Mission Peninsula Landowners</title>
+<meta name="description" content="Peninsula Property Rights keeps Old Mission Peninsula landowners informed about Peninsula Township Board and Planning Commission meetings, zoning changes and what they mean for your property.">
+<link rel="canonical" href="https://peninsulapropertyrights.com/">
+<meta property="og:title" content="Peninsula Property Rights">
+<meta property="og:description" content="A voice for Old Mission Peninsula landowners. Upcoming township meetings, updates and how to get involved.">
+<meta property="og:url" content="https://peninsulapropertyrights.com/">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%2314284B'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' fill='%23F6F1E7' text-anchor='middle'%3EPPR%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<!--
+  ============================================================
+  PENINSULA PROPERTY RIGHTS — single-page site
+  ------------------------------------------------------------
+  HOW TO UPDATE (no other files needed):
+
+  1. MEETINGS  → find  const MEETINGS = [  in the <script> near the bottom.
+                 Add / edit / remove lines. Past meetings hide automatically.
+                 Source: https://www.peninsulatownship.com/AgendaCenter
+
+  2. BLOG      → find  const POSTS = [  in the <script>. Newest first.
+                 Each post: date, title, summary, body (HTML allowed).
+
+  3. SIGNUPS   → the form is a Netlify Form named "updates".
+                 Submissions show up in Netlify → Forms.
+  ============================================================
+-->
+
+<style>
+  :root{
+    --navy:#14284B;
+    --navy-deep:#0D1C36;
+    --cream:#F6F1E7;
+    --paper:#FBF8F2;
+    --rule:#D9CFBC;
+    --ink:#1E2430;
+    --muted:#5D6575;
+    --brass:#A8834A;
+    --brick:#8E3B2E;
+    --serif:'Libre Caslon Text', Georgia, 'Times New Roman', serif;
+    --sans:'Public Sans', -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --max:1120px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:80px}
+  body{font-family:var(--sans);color:var(--ink);background:var(--paper);line-height:1.6;font-size:17px;-webkit-font-smoothing:antialiased}
+  a{color:var(--navy)}
+  img{max-width:100%;display:block}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
+  .eyebrow{font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--brass)}
+  h1,h2,h3{font-family:var(--serif);font-weight:400;color:var(--navy);line-height:1.15;text-wrap:balance}
+  h2{font-size:clamp(30px,4vw,42px);margin:10px 0 14px}
+  .lede{font-size:19px;color:var(--muted);max-width:640px;text-wrap:pretty}
+  .btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--sans);font-weight:600;font-size:15px;letter-spacing:.02em;padding:14px 24px;border-radius:3px;text-decoration:none;border:1.5px solid transparent;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+  .btn-primary{background:var(--brass);color:#fff}
+  .btn-primary:hover{background:#94723D}
+  .btn-ghost{border-color:rgba(246,241,231,.5);color:var(--cream)}
+  .btn-ghost:hover{border-color:var(--cream);background:rgba(246,241,231,.08)}
+  .btn-outline{border-color:var(--navy);color:var(--navy);background:transparent}
+  .btn-outline:hover{background:var(--navy);color:var(--cream)}
+
+  /* ---------- Header ---------- */
+  header.site{position:sticky;top:0;z-index:50;background:var(--navy);border-bottom:3px solid var(--brass)}
+  header.site .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--cream)}
+  .seal{width:40px;height:40px;border:1.5px solid var(--brass);border-radius:50%;display:grid;place-items:center;font-family:var(--serif);font-size:13px;letter-spacing:.04em;color:var(--cream)}
+  .brand-name{font-family:var(--serif);font-size:19px;line-height:1.1}
+  .brand-name small{display:block;font-family:var(--sans);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:#B9C2D3;margin-top:3px}
+  nav.main a{color:var(--cream);text-decoration:none;font-size:14px;font-weight:500;letter-spacing:.04em;margin-left:28px;opacity:.88}
+  nav.main a:hover{opacity:1}
+  nav.main a.cta{background:var(--brass);padding:9px 16px;border-radius:3px;opacity:1}
+  .menu-btn{display:none;background:none;border:0;color:var(--cream);font-size:26px;cursor:pointer}
+
+  /* ---------- Hero ---------- */
+  .hero{background:var(--navy);color:var(--cream);position:relative;overflow:hidden}
+  .hero::before{content:"";position:absolute;inset:0;opacity:.09;background-image:
+      repeating-linear-gradient(0deg,transparent 0 46px,#F6F1E7 46px 47px),
+      repeating-linear-gradient(90deg,transparent 0 46px,#F6F1E7 46px 47px);
+    mask-image:linear-gradient(110deg,transparent 35%,#000 100%);-webkit-mask-image:linear-gradient(110deg,transparent 35%,#000 100%)}
+  .hero .wrap{position:relative;padding-top:104px;padding-bottom:110px;display:grid;grid-template-columns:1.25fr .75fr;gap:64px;align-items:center}
+  .hero h1{color:var(--cream);font-size:clamp(40px,5.6vw,66px);margin:18px 0 22px}
+  .hero h1 em{color:#D9BE8C}
+  .hero p.lede{color:#C9D0DD}
+  .hero .actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
+  .next-card{background:var(--cream);color:var(--ink);border-radius:4px;padding:28px;box-shadow:0 24px 50px rgba(0,0,0,.25);border-top:4px solid var(--brass)}
+  .next-card .eyebrow{color:var(--brick)}
+  .next-card h3{font-size:24px;margin:8px 0 4px}
+  .next-card .when{font-weight:600;color:var(--ink)}
+  .next-card .where{color:var(--muted);font-size:15px;margin-bottom:18px}
+
+  /* ---------- Mission ---------- */
+  section{padding:96px 0}
+  .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:48px;border-top:1px solid var(--rule)}
+  .pillar{padding:32px 32px 8px 0}
+  .pillar + .pillar{padding-left:32px;border-left:1px solid var(--rule)}
+  .pillar .num{font-family:var(--serif);font-size:15px;color:var(--brass)}
+  .pillar h3{font-size:24px;margin:10px 0 10px}
+  .pillar p{color:var(--muted);font-size:16px}
+
+  /* ---------- Meetings ---------- */
+  #meetings{background:var(--cream);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+  .meet-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+  .filters{display:flex;gap:8px;flex-wrap:wrap;margin:36px 0 22px}
+  .chip{font-family:var(--sans);font-size:14px;font-weight:600;padding:8px 16px;border-radius:30px;border:1.5px solid var(--navy);background:transparent;color:var(--navy);cursor:pointer}
+  .chip.active{background:var(--navy);color:var(--cream)}
+  .meeting-list{list-style:none;background:var(--paper);border:1px solid var(--rule);border-radius:4px}
+  .meeting{display:grid;grid-template-columns:92px 1fr auto;gap:24px;align-items:center;padding:22px 26px}
+  .meeting + .meeting{border-top:1px solid var(--rule)}
+  .datebox{text-align:center;border-right:1px solid var(--rule);padding-right:22px}
+  .datebox .mo{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--brick)}
+  .datebox .day{font-family:var(--serif);font-size:38px;line-height:1;color:var(--navy);margin:4px 0 2px}
+  .datebox .dow{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
+  .tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:3px 8px;border-radius:2px;margin-bottom:6px}
+  .tag.board{background:#E2E7F0;color:var(--navy)}
+  .tag.pc{background:#F1E4D3;color:#7A5320}
+  .tag.special{background:#F3DEDA;color:var(--brick);margin-left:6px}
+  .meeting h3{font-size:21px;margin-bottom:2px}
+  .meeting .meta{color:var(--muted);font-size:15px}
+  .meeting .note{margin-top:8px;font-size:15px;font-weight:600;color:var(--brick)}
+  .agenda-link{display:inline-block;margin-top:6px;font-size:14px;font-weight:600}
+  .cal-wrap{position:relative}
+  .cal-btn{font-family:var(--sans);font-size:14px;font-weight:600;padding:10px 16px;border-radius:3px;border:1.5px solid var(--navy);background:transparent;color:var(--navy);cursor:pointer;white-space:nowrap}
+  .cal-btn:hover,.cal-btn[aria-expanded="true"]{background:var(--navy);color:var(--cream)}
+  .cal-menu{position:absolute;right:0;top:calc(100% + 6px);background:#fff;border:1px solid var(--rule);border-radius:4px;box-shadow:0 12px 30px rgba(20,40,75,.15);min-width:200px;z-index:20;display:none;overflow:hidden}
+  .cal-menu.open{display:block}
+  .cal-menu a,.cal-menu button{display:block;width:100%;text-align:left;padding:11px 16px;font-family:var(--sans);font-size:14px;color:var(--ink);text-decoration:none;background:none;border:0;cursor:pointer}
+  .cal-menu a:hover,.cal-menu button:hover{background:var(--cream)}
+  .meet-foot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-top:22px;font-size:14px;color:var(--muted)}
+  .empty{padding:30px;text-align:center;color:var(--muted)}
+
+  /* ---------- Blog ---------- */
+  .posts{display:grid;gap:0;margin-top:40px;border-top:1px solid var(--rule)}
+  .post{padding:34px 0;border-bottom:1px solid var(--rule);display:grid;grid-template-columns:180px 1fr;gap:36px}
+  .post time{font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--brass);padding-top:6px}
+  .post h3{font-size:28px;margin-bottom:10px}
+  .post .summary{color:var(--muted);max-width:680px}
+  .post .body{display:none;max-width:680px;margin-top:18px}
+  .post .body p{margin-bottom:16px}
+  .post .body h4{font-family:var(--serif);font-weight:400;font-size:21px;color:var(--navy);margin:24px 0 8px}
+  .post .body ul{margin:0 0 16px 22px}
+  .post.open .body{display:block}
+  .post.open .summary{display:none}
+  .read-btn{margin-top:14px;background:none;border:0;padding:0;font-family:var(--sans);font-weight:600;font-size:15px;color:var(--navy);cursor:pointer;border-bottom:1.5px solid var(--brass)}
+
+  /* ---------- Join ---------- */
+  #join{background:var(--navy);color:var(--cream);text-align:center}
+  #join h2{color:var(--cream)}
+  #join .lede{color:#C9D0DD;margin:0 auto}
+  .signup{display:flex;gap:10px;max-width:560px;margin:34px auto 0;flex-wrap:wrap}
+  .signup input{flex:1 1 200px;font-family:var(--sans);font-size:16px;padding:14px 16px;border-radius:3px;border:1.5px solid rgba(246,241,231,.35);background:rgba(255,255,255,.06);color:var(--cream)}
+  .signup input::placeholder{color:#9AA5B9}
+  .signup input:focus{outline:none;border-color:var(--brass)}
+  .form-note{font-size:13px;color:#9AA5B9;margin-top:14px}
+  .form-msg{margin-top:18px;font-weight:600;min-height:1.6em}
+  .hidden{position:absolute;left:-9999px}
+
+  /* ---------- Footer ---------- */
+  footer{background:var(--navy-deep);color:#9AA5B9;font-size:14px;padding:44px 0}
+  footer .wrap{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
+  footer a{color:#C9D0DD}
+  footer .disclaimer{max-width:560px}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;gap:44px;padding-top:72px;padding-bottom:80px}
+    .pillars{grid-template-columns:1fr}
+    .pillar,.pillar + .pillar{padding:28px 0 8px;border-left:0}
+    .pillar + .pillar{border-top:1px solid var(--rule)}
+    .post{grid-template-columns:1fr;gap:8px}
+  }
+  @media (max-width:760px){
+    nav.main{display:none;position:absolute;top:71px;left:0;right:0;background:var(--navy);padding:12px 28px 22px;border-bottom:3px solid var(--brass)}
+    nav.main.open{display:block}
+    nav.main a{display:block;margin:14px 0 0}
+    nav.main a.cta{display:inline-block}
+    .menu-btn{display:block}
+    section{padding:72px 0}
+    .meeting{grid-template-columns:70px 1fr;gap:16px;padding:20px}
+    .datebox{padding-right:14px}
+    .datebox .day{font-size:30px}
+    .cal-wrap{grid-column:1 / -1}
+    .cal-btn{width:100%}
+    .cal-menu{left:0;right:auto;width:100%}
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a href="#top" class="brand" aria-label="Peninsula Property Rights home">
+      <span class="seal">PPR</span>
+      <span class="brand-name">Peninsula Property Rights<small>Old Mission Peninsula</small></span>
+    </a>
+    <button class="menu-btn" aria-label="Open menu" aria-expanded="false" onclick="toggleMenu(this)">&#9776;</button>
+    <nav class="main" id="mainNav">
+      <a href="#about">About</a>
+      <a href="#meetings">Meetings</a>
+      <a href="#updates">Updates</a>
+      <a href="#join" class="cta">Get Updates</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero" style="padding:0">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">Peninsula Township &middot; Grand Traverse County</span>
+        <h1>A voice for Old Mission <em>landowners.</em></h1>
+        <p class="lede">The decisions that shape what you can do with your land are made at Peninsula Township Board and Planning Commission meetings. We keep track of them, explain what's at stake, and help property owners show up when it counts.</p>
+        <div class="actions">
+          <a href="#join" class="btn btn-primary">Get email updates</a>
+          <a href="#meetings" class="btn btn-ghost">See upcoming meetings</a>
+        </div>
+      </div>
+      <aside class="next-card" id="nextCard" aria-live="polite">
+        <span class="eyebrow">Next public meeting</span>
+        <h3 id="nextTitle">Loading&hellip;</h3>
+        <div class="when" id="nextWhen"></div>
+        <div class="where">Peninsula Township Hall &middot; 13235 Center Road</div>
+        <div class="note" id="nextNote" style="display:none;font-size:15px;font-weight:600;color:var(--brick);margin:-8px 0 16px"></div>
+        <div class="cal-wrap" id="nextCal"></div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ================= ABOUT ================= -->
+  <section id="about">
+    <div class="wrap">
+      <span class="eyebrow">Who we are</span>
+      <h2>Informed owners make better neighbors, and better policy.</h2>
+      <p class="lede">Peninsula Property Rights is an independent group of Old Mission Peninsula landowners. We believe the people who own, farm and care for this land deserve a clear view of the rules being written about it, and a real seat at the table.</p>
+      <div class="pillars">
+        <div class="pillar">
+          <span class="num">I.</span>
+          <h3>Watch</h3>
+          <p>We follow Township Board and Planning Commission agendas, zoning amendments and ordinance changes so you don't have to read every packet.</p>
+        </div>
+        <div class="pillar">
+          <span class="num">II.</span>
+          <h3>Explain</h3>
+          <p>We put proposals in plain English: what's changing, who it affects, and what it could mean for your property.</p>
+        </div>
+        <div class="pillar">
+          <span class="num">III.</span>
+          <h3>Show up</h3>
+          <p>Public comment matters. We share meeting dates, hearings and simple ways to make your voice heard.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MEETINGS ================= -->
+  <section id="meetings">
+    <div class="wrap">
+      <div class="meet-head">
+        <div>
+          <span class="eyebrow">Mark your calendar</span>
+          <h2>Upcoming township meetings</h2>
+          <p class="lede">Township Board and Planning Commission meetings are open to the public, and each includes time for public comment. Add any meeting to your calendar in one click.</p>
+        </div>
+        <button class="btn btn-outline" onclick="downloadICS(filteredUpcoming(), 'peninsula-township-meetings.ics')">&#8595; Add all to calendar</button>
+      </div>
+
+      <div class="filters" role="group" aria-label="Filter meetings">
+        <button class="chip active" data-filter="all">All meetings</button>
+        <button class="chip" data-filter="board">Township Board</button>
+        <button class="chip" data-filter="pc">Planning Commission</button>
+      </div>
+
+      <ul class="meeting-list" id="meetingList"></ul>
+
+      <div class="meet-foot">
+        <span>All meetings are held at Peninsula Township Hall, 13235 Center Road, Traverse City, MI 49686. The township lists dates as tentative, so check before you go.</span>
+        <a href="https://www.peninsulatownship.com/AgendaCenter" target="_blank" rel="noopener">Agendas &amp; packets &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= BLOG ================= -->
+  <section id="updates">
+    <div class="wrap">
+      <span class="eyebrow">Updates &amp; commentary</span>
+      <h2>From the peninsula</h2>
+      <p class="lede">News from township meetings, what's coming up, and our take on what it means for landowners.</p>
+      <div class="posts" id="postList"></div>
+    </div>
+  </section>
+
+  <!-- ================= JOIN ================= -->
+  <section id="join">
+    <div class="wrap">
+      <span class="eyebrow">Stay informed</span>
+      <h2>Get updates before the meeting, not after.</h2>
+      <p class="lede">Join the list for meeting reminders, hearing alerts and new posts. No spam, and you can unsubscribe anytime.</p>
+
+      <form class="signup" name="updates" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="signupForm">
+        <input type="hidden" name="form-name" value="updates">
+        <p class="hidden"><label>Leave blank: <input name="bot-field"></label></p>
+        <input type="text" name="name" placeholder="Your name" autocomplete="name" aria-label="Your name">
+        <input type="email" name="email" placeholder="Email address" autocomplete="email" required aria-label="Email address">
+        <button type="submit" class="btn btn-primary">Sign me up</button>
+      </form>
+      <div class="form-msg" id="formMsg" role="status"></div>
+      <p class="form-note">We only use your email to send Peninsula Property Rights updates.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <div style="font-family:var(--serif);font-size:18px;color:var(--cream);margin-bottom:6px">Peninsula Property Rights</div>
+      <div>&copy; <span id="yr"></span> Peninsula Property Rights &middot; <a href="#join">Join the list</a></div>
+    </div>
+    <p class="disclaimer">Peninsula Property Rights is an independent landowner group and is not affiliated with Peninsula Township. Meeting information is taken from the township's published schedule and may change. Confirm dates at <a href="https://www.peninsulatownship.com/AgendaCenter" target="_blank" rel="noopener">peninsulatownship.com</a>. Nothing on this site is legal advice.</p>
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   MEETINGS — edit this list.
+   date: 'YYYY-MM-DD'   start/end: 24-hour 'HH:MM' (Eastern time)
+   body: 'board' or 'pc'   special: true for special meetings
+   note: optional highlight shown under the meeting   agenda: optional link to its agenda
+   Source: peninsulatownship.com/AgendaCenter
+   (Board: 2nd Tue 7 pm monthly + 4th Tue 3 pm every other month.
+    Planning Commission: 4th Mon 7 pm.)
+   ============================================================ */
+const MEETINGS = [
+  { date:'2026-12-17', start:'19:00', end:'21:00', body:'pc', special:true,
+    note:'On the agenda: Introduction for drafting a Steep Slope Protection Ordinance (item 8b)',
+    agenda:'https://www.peninsulatownship.com/AgendaCenter/ViewFile/Agenda/_12172026-162' },
+  { date:'2027-01-12', start:'19:00', end:'21:00', body:'board' },
+  { date:'2027-01-25', start:'19:00', end:'21:00', body:'pc'    },
+  { date:'2027-01-26', start:'15:00', end:'17:00', body:'board' },
+  { date:'2027-02-09', start:'19:00', end:'21:00', body:'board' },
+  { date:'2027-02-22', start:'19:00', end:'21:00', body:'pc'    },
+  { date:'2027-03-09', start:'19:00', end:'21:00', body:'board' },
+  { date:'2027-03-22', start:'19:00', end:'21:00', body:'pc'    },
+  { date:'2027-03-23', start:'15:00', end:'17:00', body:'board' },
+];
+
+/* ============================================================
+   BLOG POSTS — newest first. body accepts HTML (<p>, <h4>, <ul>, <a>).
+   ============================================================ */
+const POSTS = [
+  {
+    date:'2026-12-12',
+    title:'A Proposed Moratorium on Land Use Permits, Tabled for Now',
+    summary:'At its December 8 meeting, the Township Board was asked to vote on a "police power ordinance" that would effectively pause Land Use Permits on sloped properties across Peninsula Township. Here’s what it would mean for you and what to do next.',
+    body:`
+      <p>A proposal on the December 8 Peninsula Township Board agenda would affect every landowner, advisor and consultant in Peninsula Township. In short, the Supervisor, Maura Sanders, presented and proposed voting on a &lsquo;police power ordinance&rsquo; that would put a moratorium on <em>effectively</em> all Land Use Permits in the Township. Specifically, it references properties with a 15% or more grade, which, in layman&rsquo;s terms, is 15&prime; for every 100&prime;.</p>
+      <h4>What this would mean for you</h4>
+      <p><strong>If you own land in Peninsula Township:</strong> Any plans to build a home, make an addition, regrade part of your property, add stairs to the water, add a shed, etc., will be on <strong>hold</strong>.</p>
+      <p><strong>If you&rsquo;re advising a client:</strong> This could impact the value of property that is available for sale or currently under contract.</p>
+      <p>Protecting slopes and preventing erosion are certainly worthwhile goals, but any proposed change to the ordinance of this stature should go to the Planning Commission and be thoroughly vetted via multiple public hearings. Residents need to be aware of this and need the platform to speak on it.</p>
+      <p>The effort to accomplish this in the middle of winter without public notice or a public hearing is disingenuous, to say the least.</p>
+      <p>Fortunately, a few folks stood up and urged against passing this moratorium. The Board tabled the proposal and did not vote on it. They said they would send it to the Planning Commission for consideration. This is a small win for now.</p>
+      <p>For reference, approximately 150+ Land Use Permits were reviewed in Peninsula Township just this year. Halting that would be catastrophic.</p>
+      <h4>What the proposed ordinance says</h4>
+      <p>From the draft &ldquo;Ordinance Establishing a Moratorium to Prevent Site Work at High Risk of Erosion&rdquo; (<a href="docs/steep-slopes-moratorium.pdf" target="_blank" rel="noopener">read the full 7-page PDF</a>):</p>
+      <ul>
+        <li><strong>Length:</strong> about six months, from the day after publication through <strong>June 8, 2027</strong>, unless the Board extends it or ends it early.</li>
+        <li><strong>&ldquo;Steep slope&rdquo;</strong> means any area with a slope of 15% or more, measured over at least 50 horizontal feet.</li>
+        <li><strong>What would be paused:</strong> stripping topsoil, changing the topography, or building structures or improvements that need a Land Use Permit, on <em>shoreline property with a steep slope</em>, or <em>within 100 feet of a steep slope</em> on any property.</li>
+        <li><strong>Clear-cutting</strong> (removing 90% or more of trees 3&Prime; and larger) within 300 feet of a steep slope, or of more than 10 acres anywhere.</li>
+        <li><strong>Grading</strong> that creates a 15%+ slope, or flattens a natural one.</li>
+        <li>The Township Board, Planning Commission and Zoning Administrator could not review, approve or issue Land Use Permits for these activities, and erosion-control plans for them could not be approved.</li>
+        <li><strong>Exemptions</strong> (with written sign-off from the Zoning Administrator): bona fide commercial forestry and farm operations, removing dead or diseased trees, and work already underway with all township and county permits issued before the effective date.</li>
+        <li>If the moratorium is extended, a landowner could apply for a waiver but would have to prove &ldquo;immediate and irreparable harm&rdquo; at a public hearing.</li>
+      </ul>
+      <h4>Next steps</h4>
+      <ul>
+        <li><strong>Inform yourself.</strong> Read the <a href="docs/steep-slopes-moratorium.pdf" target="_blank" rel="noopener">proposed ordinance</a> (item 9.J in the <a href="https://www.peninsulatownship.com/AgendaCenter/ViewFile/Agenda/_12082026-165" target="_blank" rel="noopener">December 8 Township Board agenda &amp; packet</a>), or watch the meeting on the <a href="https://www.youtube.com/channel/UCydkMcr4Qn9j2ZDHZ22hD4Q/featured" target="_blank" rel="noopener">township&rsquo;s YouTube channel</a> (videos stay up for about 30 days).</li>
+        <li><strong>Involve yourself.</strong> Please be present at any upcoming meetings that consider this item. They&rsquo;ll be listed in the <a href="#meetings">meeting calendar</a> above, and <a href="#join">email subscribers</a> will get a heads-up.</li>
+        <li><strong>Send the Board your comments</strong> through the township zoning office and supervisor: <a href="mailto:zoning@peninsulatownship.com">zoning@peninsulatownship.com</a> and <a href="mailto:supervisor@peninsulatownship.com">supervisor@peninsulatownship.com</a>. Are you strongly against a moratorium on Land Use Permits? Do you share the concern about government overreach? Let them know.</li>
+      </ul>
+      <p>Questions? Call me at <a href="tel:12314999999">231.499.9999</a>. The main objective here is to inform you. Feel free to share this with anyone you think would appreciate it.</p>
+      <p>&mdash; Kyle O&rsquo;Grady</p>
+    `
+  },
+];
+
+/* ---------------- Below this line: no edits needed ---------------- */
+const TZ = 'America/Detroit';
+const LOCATION = 'Peninsula Township Hall, 13235 Center Road, Traverse City, MI 49686';
+const AGENDAS = 'https://www.peninsulatownship.com/AgendaCenter';
+const BODY_NAME = { board:'Township Board', pc:'Planning Commission' };
+const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const MONTHS_LONG = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const DAYS = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const DAYS_LONG = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+let currentFilter = 'all';
+
+function parts(m){
+  const [y,mo,d] = m.date.split('-').map(Number);
+  const [sh,sm] = m.start.split(':').map(Number);
+  const [eh,em] = m.end.split(':').map(Number);
+  return {y,mo,d,sh,sm,eh,em, dow:new Date(y,mo-1,d).getDay()};
+}
+function title(m){ return 'Peninsula Township ' + BODY_NAME[m.body] + (m.special ? ' Special Meeting' : ' Meeting'); }
+function fmtTime(h,mi){ const ap=h>=12?'p.m.':'a.m.'; const hh=((h+11)%12)+1; return hh+(mi?':'+String(mi).padStart(2,'0'):'')+' '+ap; }
+function pad(n){ return String(n).padStart(2,'0'); }
+function stamp(y,mo,d,h,mi){ return `${y}${pad(mo)}${pad(d)}T${pad(h)}${pad(mi)}00`; }
+
+/* A meeting stays listed until the end of its day (local). */
+function upcoming(){
+  const now = new Date();
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  return MEETINGS
+    .filter(m => { const p=parts(m); return new Date(p.y,p.mo-1,p.d) >= today; })
+    .sort((a,b) => (a.date+a.start).localeCompare(b.date+b.start));
+}
+function filteredUpcoming(){ return upcoming().filter(m => currentFilter==='all' || m.body===currentFilter); }
+
+function details(m){
+  return `Public meeting of the Peninsula Township ${BODY_NAME[m.body]}.${m.note?'\n\n'+m.note+'.':''}\n\nAgenda and packet: ${m.agenda||AGENDAS}\n\nDates are set by the township and may change. Confirm at peninsulatownship.com.\n\nShared by Peninsula Property Rights: https://peninsulapropertyrights.com`;
+}
+function googleLink(m){
+  const p = parts(m);
+  const q = new URLSearchParams({
+    action:'TEMPLATE', text:title(m),
+    dates: stamp(p.y,p.mo,p.d,p.sh,p.sm)+'/'+stamp(p.y,p.mo,p.d,p.eh,p.em),
+    ctz:TZ, location:LOCATION, details:details(m)
+  });
+  return 'https://calendar.google.com/calendar/render?' + q.toString();
+}
+function outlookLink(m){
+  const p = parts(m);
+  const iso = (h,mi)=>`${p.y}-${pad(p.mo)}-${pad(p.d)}T${pad(h)}:${pad(mi)}:00`;
+  const q = new URLSearchParams({
+    path:'/calendar/action/compose', rru:'addevent', subject:title(m),
+    startdt:iso(p.sh,p.sm), enddt:iso(p.eh,p.em), location:LOCATION, body:details(m)
+  });
+  return 'https://outlook.live.com/calendar/0/deeplink/compose?' + q.toString();
+}
+function icsEscape(s){ return s.replace(/\\/g,'\\\\').replace(/\n/g,'\\n').replace(/,/g,'\\,').replace(/;/g,'\\;'); }
+function buildICS(list){
+  const now = new Date();
+  const dtstamp = now.getUTCFullYear()+pad(now.getUTCMonth()+1)+pad(now.getUTCDate())+'T'+pad(now.getUTCHours())+pad(now.getUTCMinutes())+'00Z';
+  const lines = [
+    'BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Peninsula Property Rights//Meetings//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH',
+    'BEGIN:VTIMEZONE','TZID:America/Detroit',
+    'BEGIN:DAYLIGHT','TZOFFSETFROM:-0500','TZOFFSETTO:-0400','TZNAME:EDT','DTSTART:19700308T020000','RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU','END:DAYLIGHT',
+    'BEGIN:STANDARD','TZOFFSETFROM:-0400','TZOFFSETTO:-0500','TZNAME:EST','DTSTART:19701101T020000','RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU','END:STANDARD',
+    'END:VTIMEZONE'
+  ];
+  list.forEach(m=>{
+    const p = parts(m);
+    lines.push('BEGIN:VEVENT',
+      'UID:'+m.date+'-'+m.body+'-'+m.start.replace(':','')+'@peninsulapropertyrights.com',
+      'DTSTAMP:'+dtstamp,
+      'DTSTART;TZID=America/Detroit:'+stamp(p.y,p.mo,p.d,p.sh,p.sm),
+      'DTEND;TZID=America/Detroit:'+stamp(p.y,p.mo,p.d,p.eh,p.em),
+      'SUMMARY:'+icsEscape(title(m)),
+      'LOCATION:'+icsEscape(LOCATION),
+      'DESCRIPTION:'+icsEscape(details(m)),
+      'URL:'+AGENDAS,
+      'BEGIN:VALARM','TRIGGER:-P1D','ACTION:DISPLAY','DESCRIPTION:'+icsEscape(title(m))+' tomorrow','END:VALARM',
+      'END:VEVENT');
+  });
+  lines.push('END:VCALENDAR');
+  return lines.join('\r\n');
+}
+function downloadICS(list, filename){
+  if(!list.length) return;
+  const blob = new Blob([buildICS(list)], {type:'text/calendar;charset=utf-8'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href), 1000);
+}
+
+function calMenu(m, idx){
+  const wrap = document.createElement('div');
+  wrap.className = 'cal-wrap';
+  wrap.innerHTML = `
+    <button class="cal-btn" aria-haspopup="true" aria-expanded="false">+ Add to calendar</button>
+    <div class="cal-menu" role="menu">
+      <a role="menuitem" href="${googleLink(m)}" target="_blank" rel="noopener">Google Calendar</a>
+      <button role="menuitem" data-ics>Apple / iPhone (.ics)</button>
+      <a role="menuitem" href="${outlookLink(m)}" target="_blank" rel="noopener">Outlook.com</a>
+      <button role="menuitem" data-ics>Outlook desktop (.ics)</button>
+    </div>`;
+  const btn = wrap.querySelector('.cal-btn'), menu = wrap.querySelector('.cal-menu');
+  btn.addEventListener('click', e=>{
+    e.stopPropagation();
+    const open = !menu.classList.contains('open');
+    closeMenus();
+    menu.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', open);
+  });
+  wrap.querySelectorAll('[data-ics]').forEach(b=>b.addEventListener('click', ()=>{
+    downloadICS([m], `${m.body==='pc'?'planning-commission':'township-board'}-${m.date}.ics`);
+    closeMenus();
+  }));
+  return wrap;
+}
+function closeMenus(){
+  document.querySelectorAll('.cal-menu.open').forEach(x=>x.classList.remove('open'));
+  document.querySelectorAll('.cal-btn[aria-expanded="true"]').forEach(x=>x.setAttribute('aria-expanded','false'));
+}
+document.addEventListener('click', closeMenus);
+document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeMenus(); });
+
+function renderMeetings(){
+  const list = document.getElementById('meetingList');
+  list.innerHTML = '';
+  const items = filteredUpcoming();
+  if(!items.length){
+    list.innerHTML = '<li class="empty">No upcoming meetings posted yet. Check <a href="https://www.peninsulatownship.com/AgendaCenter" target="_blank" rel="noopener">the township schedule</a>.</li>';
+    return;
+  }
+  items.forEach((m,i)=>{
+    const p = parts(m);
+    const li = document.createElement('li');
+    li.className = 'meeting';
+    li.innerHTML = `
+      <div class="datebox"><div class="mo">${MONTHS[p.mo-1]}</div><div class="day">${p.d}</div><div class="dow">${DAYS[p.dow]}</div></div>
+      <div>
+        <span class="tag ${m.body}">${BODY_NAME[m.body]}</span>${m.special?'<span class="tag special">Special</span>':''}
+        <h3>${m.special?'Special':'Regular'} Meeting</h3>
+        <div class="meta">${DAYS_LONG[p.dow]}, ${MONTHS_LONG[p.mo-1]} ${p.d}, ${p.y} &middot; ${fmtTime(p.sh,p.sm)} &middot; Township Hall</div>
+        ${m.note?`<div class="note">&#9873; ${m.note}</div>`:''}
+        ${m.agenda?`<a class="agenda-link" href="${m.agenda}" target="_blank" rel="noopener">View agenda &amp; packet &rarr;</a>`:''}
+      </div>`;
+    li.appendChild(calMenu(m,i));
+    list.appendChild(li);
+  });
+}
+function renderNext(){
+  const n = upcoming()[0];
+  const t = document.getElementById('nextTitle'), w = document.getElementById('nextWhen'), c = document.getElementById('nextCal');
+  if(!n){ t.textContent = 'Schedule coming soon'; w.textContent = 'Check back for the next posted meeting.'; return; }
+  const p = parts(n);
+  t.textContent = BODY_NAME[n.body] + (n.special ? ' (Special)' : '');
+  w.textContent = `${DAYS_LONG[p.dow]}, ${MONTHS_LONG[p.mo-1]} ${p.d} at ${fmtTime(p.sh,p.sm)}`;
+  const nn=document.getElementById('nextNote'); nn.textContent = n.note || ''; nn.style.display = n.note ? 'block' : 'none';
+  c.innerHTML = ''; c.appendChild(calMenu(n,'next'));
+}
+function renderPosts(){
+  const list = document.getElementById('postList');
+  POSTS.forEach(post=>{
+    const [y,mo,d] = post.date.split('-').map(Number);
+    const art = document.createElement('article');
+    art.className = 'post';
+    art.innerHTML = `
+      <time datetime="${post.date}">${MONTHS[mo-1]} ${d}, ${y}</time>
+      <div>
+        <h3>${post.title}</h3>
+        <p class="summary">${post.summary}</p>
+        <div class="body">${post.body}</div>
+        <button class="read-btn" aria-expanded="false">Read more</button>
+      </div>`;
+    const btn = art.querySelector('.read-btn');
+    btn.addEventListener('click', ()=>{
+      const open = art.classList.toggle('open');
+      btn.textContent = open ? 'Show less' : 'Read more';
+      btn.setAttribute('aria-expanded', open);
+    });
+    list.appendChild(art);
+  });
+}
+
+document.querySelectorAll('.chip').forEach(ch=>ch.addEventListener('click', ()=>{
+  document.querySelectorAll('.chip').forEach(x=>x.classList.remove('active'));
+  ch.classList.add('active');
+  currentFilter = ch.dataset.filter;
+  renderMeetings();
+}));
+
+function toggleMenu(btn){
+  const nav = document.getElementById('mainNav');
+  const open = nav.classList.toggle('open');
+  btn.setAttribute('aria-expanded', open);
+}
+document.querySelectorAll('#mainNav a').forEach(a=>a.addEventListener('click', ()=>document.getElementById('mainNav').classList.remove('open')));
+
+/* Netlify form, submitted without leaving the page */
+document.getElementById('signupForm').addEventListener('submit', e=>{
+  e.preventDefault();
+  const form = e.target, msg = document.getElementById('formMsg');
+  fetch('/', { method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:new URLSearchParams(new FormData(form)).toString() })
+    .then(r=>{ if(!r.ok) throw 0; form.reset(); msg.textContent = 'Thank you. You\u2019re on the list.'; })
+    .catch(()=>{ msg.textContent = 'Something went wrong. Please try again.'; });
+});
+
+document.getElementById('yr').textContent = new Date().getFullYear();
+renderNext(); renderMeetings(); renderPosts();
+</script>
+</body>
+</html>
